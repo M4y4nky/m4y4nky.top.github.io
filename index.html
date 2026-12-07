@@ -23,8 +23,9 @@
 <meta name="twitter:title" content="M4y4nky | Android, Homelab &amp; Phone Tech">
 <meta name="twitter:description" content="A self-hosted homelab on TrueNAS, my laptop, my Galaxy S25 Ultra and every Android phone I've owned. Specs, setups and phone history in one place.">
 <meta name="twitter:image" content="https://m4y4nky.top/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://m4y4nky.top/#site","url":"https://m4y4nky.top/","name":"M4y4nky","alternateName":["m4y4nky","m4y4nkyyy","m4y4nky.top","MaYank"],"description":"A self-hosted homelab on TrueNAS, my laptop, my Galaxy S25 Ultra and every Android phone I've owned."},{"@type":"Person","@id":"https://m4y4nky.top/#me","name":"M4y4nky","alternateName":["m4y4nky","m4y4nkyyy","MaYank"],"url":"https://m4y4nky.top/","image":"https://m4y4nky.top/avatar.png","knowsAbout":["Android","Homelab","Self-hosting","TrueNAS","Smartphones"],"sameAs":["https://www.instagram.com/m4y4nky.top","https://github.com/m4y4nkyyy"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://m4y4nky.top/#site","url":"https://m4y4nky.top/","name":"M4y4nky","alternateName":["m4y4nky","m4y4nkyyy","m4y4nky.top","MaYank"],"description":"A self-hosted homelab on TrueNAS, my laptop, my Galaxy S25 Ultra and every Android phone I've owned."},{"@type":"Person","@id":"https://m4y4nky.top/#me","name":"M4y4nky","alternateName":["m4y4nky","m4y4nkyyy","MaYank"],"url":"https://m4y4nky.top/","image":"https://m4y4nky.top/avatar.png","knowsAbout":["Android","Homelab","Self-hosting","TrueNAS","Smartphones"],"sameAs":["https://www.instagram.com/m4y4nkyyy","https://github.com/m4y4nky"]}]}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23111'/><text x='50' y='68' font-size='56' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'>M</text></svg>">
+<link rel="apple-touch-icon" href="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -79,6 +80,8 @@ h2{font-size:15px;font-weight:500;color:var(--ac);margin:72px 0 8px}
 .ov.on{opacity:1}
 .sheet{position:relative;width:100%;max-width:520px;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(28px);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ov.on .sheet{transform:none}
+.handle{width:38px;height:4px;border-radius:999px;background:var(--line);margin:-8px auto 12px}
+@media(min-width:760px){.handle{display:none}}
 .x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px;line-height:1;cursor:pointer}
 .x:hover{border-color:var(--ac);color:var(--ac)}
 .x:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
@@ -117,6 +120,15 @@ h2{font-size:15px;font-weight:500;color:var(--ac);margin:72px 0 8px}
 .snav button:disabled{opacity:.35;cursor:default}
 .snav button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .snav .pos{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.hl{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:760px){.hl{grid-template-columns:repeat(2,1fr)}}
+.hl-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .2s}
+.hl-card:hover{border-color:var(--ac)}
+.hl-card h4{font-size:14.5px;font-weight:600;margin-bottom:4px}
+.hl-card p{font-size:14px;color:var(--dim);line-height:1.45}
+.copy-btn{appearance:none;border:1px solid var(--line);background:none;color:var(--dim);font:500 12.5px/1 Inter,system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;margin-left:8px;vertical-align:middle;transition:border-color .2s,color .2s}
+.copy-btn:hover{border-color:var(--ac);color:var(--ac)}
+.copy-btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:var(--dim)}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--ac)}
@@ -134,14 +146,18 @@ footer a:hover{color:var(--ac)}
   <p class="bio">Self-hosted homelab on TrueNAS, laptop setup, and every Android phone I've owned since 2016.</p>
   <nav class="links" aria-label="Links">
     <a href="#devs">Devices</a>
+    <a href="#homelab">Homelab</a>
     <a href="#phones-sec">Phones</a>
-    <a href="https://github.com/m4y4nkyyy" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://www.instagram.com/m4y4nky.top" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://github.com/m4y4nky" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/m4y4nkyyy" target="_blank" rel="noopener noreferrer">Instagram</a>
   </nav>
 </header>
 
 <h2 id="devs-h">Devices</h2>
 <div id="devs"></div>
+
+<h2 id="homelab">Homelab</h2>
+<div class="hl rv" id="hl"></div>
 
 <div class="sec-head" id="phones-sec">
   <h2>Phones I've owned</h2>
@@ -161,6 +177,7 @@ footer a:hover{color:var(--ac)}
 
 <div class="ov" id="ov" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+    <div class="handle" aria-hidden="true"></div>
     <button class="x" id="sx" type="button" aria-label="Close">&times;</button>
     <div class="stage" id="stg"></div>
     <h3 id="st"></h3>
@@ -168,7 +185,7 @@ footer a:hover{color:var(--ac)}
     <div id="sr"></div>
     <div class="snav">
       <button type="button" id="sprev">&larr; Prev</button>
-      <span class="pos" id="spos"></span>
+      <span class="pos"><span id="spos"></span><button type="button" class="copy-btn" id="scopy">Copy link</button></span>
       <button type="button" id="snext">Next &rarr;</button>
     </div>
     <p class="fine">Launch price is the India price of the base variant at launch, not today's price.</p>
@@ -273,6 +290,13 @@ const phones=[
 ];
 document.getElementById("devs").innerHTML=devs.map(d=>
 `<section class="dev rv"><h3>${d.t}</h3><div class="s">${d.s}</div>${d.r.map(x=>`<div class="row"><span>${x[0]}</span><span>${Array.isArray(x[1])?x[1].join("<br>"):x[1]}</span></div>`).join("")}</section>`).join("");
+const homelab=[
+  ["TrueNAS SCALE 25.10.7","Main NAS & container host running 24/7 on the Dell OptiPlex 5060 SFF."],
+  ["Mirrored Storage","2×2TB 3.5\" HDD ZFS mirror for backups & media, plus 512GB NVMe for fast app data."],
+  ["Self-Hosted Apps","Docker containers for media streaming, photo backups, and local network utilities."],
+  ["Remote Access","Encrypted private access to home services & storage from laptop and phone."]
+];
+document.getElementById("hl").innerHTML=homelab.map(h=>`<div class="hl-card"><h4>${h[0]}</h4><p>${h[1]}</p></div>`).join("");
 const brandOf=n=>n.startsWith("Samsung")?"Samsung":n.startsWith("OnePlus")?"OnePlus":/^(Redmi|POCO|Poco)/.test(n)?"Xiaomi / Poco":/^(Nothing|CMF)/.test(n)?"Nothing / CMF":"Other";
 const brands=["All","Samsung","OnePlus","Xiaomi / Poco","Nothing / CMF","Other"];
 let activeBrand="All",newestFirst=true,visiblePhones=[];
@@ -321,9 +345,10 @@ const S={
 "Samsung Galaxy S25 Ultra":{t:"Samsung Galaxy S25 Ultra",s:"Titanium Gray",r:[["Launched","22 Jan 2025"],["Launch price","₹1,29,999 (12/256 GB)"],["Chipset","Snapdragon 8 Elite for Galaxy, 3 nm"],["Display",'6.9" Dynamic AMOLED 2X, 120Hz, 1440×3120'],["RAM / Storage","12 GB / 256 GB–1 TB"],["Camera","200 MP + 50 MP + 50 MP (5x tele) + 10 MP (3x tele) rear, 12 MP front"],["Battery","5000 mAh, 45W"]]},
 "OnePlus 15R":{t:"OnePlus 15R",s:"",r:[["Launched","17 Dec 2025"],["Launch price","₹47,999 (12/256 GB)"],["Chipset","Snapdragon 8 Gen 5, 3 nm"],["Display",'6.83" AMOLED, up to 165Hz, 1272×2800'],["RAM / Storage","12 GB / 256–512 GB"],["Camera","50 MP + 8 MP rear, 32 MP front"],["Battery","7400 mAh, 80W"]]}
 };
-const ov=document.getElementById("ov"),stg=document.getElementById("stg"),sprev=document.getElementById("sprev"),snext=document.getElementById("snext"),spos=document.getElementById("spos"),sx=document.getElementById("sx");
+const ov=document.getElementById("ov"),stg=document.getElementById("stg"),sprev=document.getElementById("sprev"),snext=document.getElementById("snext"),spos=document.getElementById("spos"),sx=document.getElementById("sx"),scopy=document.getElementById("scopy");
 const rm=matchMedia("(prefers-reduced-motion: reduce)");
 let last=null,hot=null,curIdx=-1;
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function showPhone(idx){
   if(idx<0||idx>=visiblePhones.length)return;
   curIdx=idx;
@@ -337,9 +362,11 @@ function showPhone(idx){
   sprev.disabled=idx===0;
   snext.disabled=idx===visiblePhones.length-1;
   spos.textContent=`${idx+1} / ${visiblePhones.length}`;
+  scopy.textContent="Copy link";
+  try{history.replaceState(null,"","#"+slug(n))}catch(e){}
 }
 function openSheet(idx,el){
-  last=el;
+  last=el||null;
   showPhone(idx);
   ov.hidden=false;document.body.style.overflow="hidden";
   requestAnimationFrame(()=>{ov.classList.add("on");sx.focus()});
@@ -348,8 +375,24 @@ function closeSheet(){
   if(ov.hidden)return;
   ov.classList.remove("on");document.body.style.overflow="";
   setTimeout(()=>{ov.hidden=true},260);
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   if(last)last.focus({preventScroll:true});
 }
+function openFromHash(){
+  const h=location.hash.slice(1);if(!h)return;
+  const idx=visiblePhones.findIndex(p=>slug(p[0])===h);
+  if(idx!==-1)openSheet(idx,pl.querySelector(`.ph[data-i="${idx}"]`));
+}
+openFromHash();
+window.addEventListener("hashchange",openFromHash);
+scopy.addEventListener("click",()=>{
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(location.href).then(()=>{
+      scopy.textContent="Copied!";
+      setTimeout(()=>{scopy.textContent="Copy link"},1500);
+    }).catch(()=>{});
+  }
+});
 pl.addEventListener("click",e=>{const row=e.target.closest(".ph");if(row)openSheet(+row.dataset.i,row)});
 pl.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("ph")){e.preventDefault();openSheet(+e.target.dataset.i,e.target)}});
 ov.addEventListener("click",e=>{if(e.target===ov)closeSheet()});
@@ -362,7 +405,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft")showPhone(curIdx-1);
   else if(e.key==="ArrowRight")showPhone(curIdx+1);
   else if(e.key==="Tab"){
-    const fcs=[sx,sprev,snext].filter(b=>!b.disabled);
+    const fcs=[sx,sprev,scopy,snext].filter(b=>!b.disabled);
     const i=fcs.indexOf(document.activeElement);
     if(e.shiftKey&&i<=0){e.preventDefault();fcs[fcs.length-1].focus()}
     else if(!e.shiftKey&&(i===-1||i>=fcs.length-1)){e.preventDefault();fcs[0].focus()}
@@ -387,6 +430,29 @@ stg.addEventListener("pointermove",e=>{
   v.style.transform=`rotateX(${f(-y*26)}deg) rotateY(${f(x*40)}deg) scale(1.04)`;
 });
 ["pointerleave","pointerup","pointercancel"].forEach(t=>stg.addEventListener(t,()=>{const v=stg.querySelector("svg");if(v)v.style.transform=""}));
+// swipe down to close bottom sheet on touch devices
+const sh=ov.querySelector(".sheet");
+let sy=0,dy=0,drag=false;
+sh.addEventListener("touchstart",e=>{
+  if(sh.scrollTop>0||e.target.closest("#stg"))return;
+  sy=e.touches[0].clientY;dy=0;drag=true;
+},{passive:true});
+sh.addEventListener("touchmove",e=>{
+  if(!drag)return;
+  dy=e.touches[0].clientY-sy;
+  if(dy>0&&sh.scrollTop<=0){
+    e.preventDefault();
+    sh.style.transition="none";
+    sh.style.transform=`translateY(${dy}px)`;
+    ov.style.opacity=Math.max(.2,1-dy/320);
+  }
+},{passive:false});
+["touchend","touchcancel"].forEach(t=>sh.addEventListener(t,()=>{
+  if(!drag)return;
+  drag=false;
+  sh.style.transition="";sh.style.transform="";ov.style.opacity="";
+  if(dy>90)closeSheet();
+}));
 </script>
 </body>
 </html>
