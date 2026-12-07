@@ -138,37 +138,51 @@ h2{font-size:15px;font-weight:500;color:var(--ac);margin:72px 0 8px}
 .copy-btn{appearance:none;border:1px solid var(--line);background:none;color:var(--dim);font:500 12.5px/1 Inter,system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;margin-left:8px;vertical-align:middle;transition:border-color .2s,color .2s}
 .copy-btn:hover{border-color:var(--ac);color:var(--ac)}
 .copy-btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.evo{margin:14px 0 18px;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.evo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 16px}
-@media(min-width:760px){.evo-grid{grid-template-columns:repeat(4,1fr)}}
-.evo-k{font-size:12px;color:var(--dim)}
-.evo-v{font-size:14.5px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
-.evo-bar{display:flex;height:6px;border-radius:999px;overflow:hidden;gap:2px;margin-top:14px}
-.evo-seg{height:100%;border-radius:999px;cursor:pointer;transition:opacity .2s}
-.evo-seg:hover{opacity:.75}
-.evo-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:var(--dim)}
-.evo-leg button{appearance:none;border:none;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.evo-leg button:hover{color:var(--fg)}
-.evo-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
-.jwrap{padding-top:4px}
-.jhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12.5px;color:var(--dim)}
-.jmap{display:block;width:100%;height:auto;overflow:visible}
+.evo{margin:14px 0 0}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:1000px){.pgrid{grid-template-columns:repeat(5,1fr);gap:14px}}
+.pcard{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--line);border-radius:14px;padding:12px 10px 14px;background:none;color:var(--fg);cursor:pointer;transition:border-color .2s,transform .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.pcard:hover{border-color:var(--ac);transform:translateY(-2px)}
+.pcard:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pcard.cur{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.05)}
+.pcard-top{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;margin-bottom:10px}
+.pcard-cur{color:#22c55e;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.pcard-cur i{width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block}
+.pcard-art{height:84px;display:grid;place-items:center;margin-bottom:10px}
+.pcard-art svg{height:84px;width:auto;display:block;transition:transform .25s ease-out}
+.pcard:hover .pcard-art svg{transform:scale(1.06)}
+.pcard-name{font-size:13.5px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.pcard-sub{font-size:11.5px;color:var(--dim);margin-top:3px;font-variant-numeric:tabular-nums}
+.vtabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+.vtab{appearance:none;border:none;background:none;color:var(--dim);font:500 12px/1 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}
+.vtab:hover{color:var(--fg)}
+.vtab.on{background:var(--fg);color:var(--bg)}
+.pspot{display:flex;align-items:center;gap:18px;width:100%;text-align:left;border:1px solid rgba(34,197,94,.45);background:rgba(34,197,94,.05);border-radius:16px;padding:16px;margin-bottom:14px;color:var(--fg);cursor:pointer;transition:border-color .2s}
+.pspot:hover{border-color:#22c55e}
+.pspot-art svg{height:112px;width:auto;display:block}
+.pspot-info{min-width:0;flex:1}
+.pspot-info h3{font-size:18px;font-weight:600;margin:4px 0 6px}
+.pspot-specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ptline{position:relative;padding-left:22px;border-left:2px solid var(--line);margin-left:8px;display:flex;flex-direction:column;gap:12px}
+.ptrow{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:none;color:var(--fg);cursor:pointer;transition:border-color .2s}
+.ptrow:hover{border-color:var(--ac)}
+.ptrow::before{content:"";position:absolute;left:-29px;top:50%;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--dim);transform:translateY(-50%)}
+.ptrow.cur{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.05)}
+.ptrow.cur::before{background:#22c55e;border-color:#22c55e}
+.ptrow-art svg{height:58px;width:auto;display:block}
+.ptrow-txt{min-width:0;flex:1}
+.ptrow-yr{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.ptrow-nm{font-size:14.5px;font-weight:600}
+.ptrow-sp{font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pshelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.pshelf .pcard{flex:0 0 152px;scroll-snap-align:start}
+.pshelf .pcard-art{height:104px}
+.pshelf .pcard-art svg{height:104px}
 .only-desk{display:none!important}
 @media(min-width:640px){.only-mob{display:none!important}.only-desk{display:block!important}}
-@media(max-width:639px){main{padding:40px 16px 80px}.dev,.evo,.hl-flow{padding:13px}.jprev{flex-direction:column;gap:2px}}
-.jnode{cursor:pointer}
-.jnode .bub,.jnode .gloss{transition:transform .2s;transform-box:fill-box;transform-origin:center}
-.jnode:hover .bub,.jnode:hover .gloss{transform:scale(1.16)}
-.jnode .bub{filter:drop-shadow(0 3px 5px rgba(0,0,0,.22))}
-.jnode:focus-visible{outline:none}
-.jnode:focus-visible .bub{stroke:var(--fg);stroke-width:2.5}
-.jflow{animation:jf 1.4s linear infinite}
-@keyframes jf{to{stroke-dashoffset:-26}}
-.jprev{margin-top:8px;font-size:12.5px;color:var(--dim);min-height:1.4em;display:flex;justify-content:space-between;gap:8px}
-.jprev strong{color:var(--fg);font-weight:600}
-.jpulse{animation:jp 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes jp{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.65);opacity:0}}
-@media(prefers-reduced-motion:reduce){.jpulse,.jflow{animation:none}}
+@media(max-width:639px){main{padding:40px 16px 80px}.dev,.hl-flow{padding:13px}}
 footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:var(--dim)}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--ac)}
@@ -432,70 +446,57 @@ const homelab=[
 ];
 document.getElementById("hl").innerHTML=hlFlow+homelab.map(h=>`<div class="hl-card"><h4>${h[0]}</h4><p>${h[1]}</p></div>`).join("");
 const brandOf=n=>n.startsWith("Samsung")?"Samsung":n.startsWith("OnePlus")?"OnePlus":/^(Redmi|POCO|Poco)/.test(n)?"Xiaomi / Poco":/^(Nothing|CMF)/.test(n)?"Nothing / CMF":"Other";
-const bColors={"OnePlus":"#eb0028","Xiaomi / Poco":"#ff6900","Samsung":"#2b5cff","Nothing / CMF":"#8a8a90","Other":"#22c55e"};
-const bCounts={};phones.forEach(p=>{const b=brandOf(p[0]);bCounts[b]=(bCounts[b]||0)+1});
-const bList=Object.entries(bCounts).sort((a,b)=>b[1]-a[1]);
-const shortN=n=>n.replace("Samsung Galaxy ","").replace("Redmi ","").replace("Nothing ","").replace("Lava ","");
-const renderNodes=(pts,sz)=>pts.map(([x,y,p],i)=>{
-  const col=bColors[brandOf(p[0])],cur=!!p[2],r=cur?sz.rc:sz.r,pw=cur?sz.pwc:sz.pw,ph=cur?sz.phc:sz.ph;
-  const mini=art(p[0]).replace("<svg ",`<svg x="${x-pw/2}" y="${y-ph/2}" width="${pw}" height="${ph}" `);
-  return `<g class="jnode" data-pi="${i}" tabindex="0" role="button" aria-label="Level ${i+1}: ${p[0]} (${p[1]})">`+
-    (cur?`<circle class="jpulse" cx="${x}" cy="${y}" r="${r+3}" fill="none" stroke="#22c55e" stroke-width="2.5"/><path d="M${x-7} ${y-r-5}l3-7 4 4 4-4 3 7z" fill="#f59e0b"/>`:"")+
-    `<circle class="bub" cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="${col}" stroke-width="3"/>`+
-    mini+
-    `<circle cx="${x+r*.68}" cy="${y+r*.68}" r="${sz.br}" fill="${col}" stroke="var(--bg)" stroke-width="1.5"/>`+
-    `<text x="${x+r*.68}" y="${y+r*.68+3}" text-anchor="middle" font-size="${sz.bf}" font-weight="700" fill="#fff">${i+1}</text>`+
-    `<text x="${x}" y="${cur?y-r-15:y-r-7}" text-anchor="middle" font-size="${sz.yf}" font-weight="${cur?700:500}" fill="${cur?"#22c55e":"var(--dim)"}">${cur?"NOW · 2026":i===0?"START · 2016":p[1]}</text>`+
-    `<text x="${x}" y="${y+r+sz.ny}" text-anchor="middle" font-size="${sz.nf}" font-weight="${cur?700:500}" fill="var(--fg)">${shortN(p[0])}</text>`+
-  `</g>`;
-}).join("");
-const xs=[76,198,320,442,564],ys=[64,182,300];
-const pts=phones.map((p,i)=>{const r=Math.floor(i/5),c=i%5,col=r%2===0?c:4-c;return [xs[col],ys[r],p]});
-const jPath=`M${xs[0]} ${ys[0]} H${xs[4]} C618 ${ys[0]},618 ${ys[1]},${xs[4]} ${ys[1]} H${xs[0]} C22 ${ys[1]},22 ${ys[2]},${xs[0]} ${ys[2]} H${xs[4]}`;
-const xsM=[62,170,278],ysM=[64,178,292,406,520];
-const ptsM=phones.map((p,i)=>{const r=Math.floor(i/3),c=i%3,col=r%2===0?c:2-c;return [xsM[col],ysM[r],p]});
-const jPathM=`M${xsM[0]} ${ysM[0]} H${xsM[2]} C326 ${ysM[0]},326 ${ysM[1]},${xsM[2]} ${ysM[1]} H${xsM[0]} C14 ${ysM[1]},14 ${ysM[2]},${xsM[0]} ${ysM[2]} H${xsM[2]} C326 ${ysM[2]},326 ${ysM[3]},${xsM[2]} ${ysM[3]} H${xsM[0]} C14 ${ysM[3]},14 ${ysM[4]},${xsM[0]} ${ysM[4]} H${xsM[2]}`;
-const jSvg=`<div class="jwrap"><div class="jhead"><span>Journey Map · Level 1 (2016) &rarr; Level ${phones.length} (2026)</span><span>Tap any level</span></div>`+
-  `<svg class="jmap only-desk" viewBox="0 0 640 360" role="img" aria-label="Phone upgrade journey map from 2016 to 2026">`+
-    `<defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22c55e"/><stop offset="50%" stop-color="#2b5cff"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>`+
-    `<path d="${jPath}" fill="none" stroke="var(--line)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`+
-    `<path class="jflow" d="${jPath}" fill="none" stroke="url(#jg)" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>`+
-    `<path d="M598 118l4 9 5-8M36 236l-4 9-5-8" fill="none" stroke="var(--dim)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>`+
-    renderNodes(pts,{r:22,rc:25,pw:17,ph:34,pwc:19,phc:38,br:7.5,bf:8.5,yf:10,nf:11,ny:15})+
-  `</svg>`+
-  `<svg class="jmap only-mob" viewBox="0 0 340 580" role="img" aria-label="Phone upgrade journey map from 2016 to 2026">`+
-    `<defs><linearGradient id="jgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22c55e"/><stop offset="50%" stop-color="#2b5cff"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>`+
-    `<path d="${jPathM}" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`+
-    `<path class="jflow" d="${jPathM}" fill="none" stroke="url(#jgm)" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>`+
-    `<path d="M308 116l4 9 5-8M32 230l-4 9-5-8M308 344l4 9 5-8M32 458l-4 9-5-8" fill="none" stroke="var(--dim)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>`+
-    renderNodes(ptsM,{r:24,rc:27,pw:18,ph:36,pwc:20,phc:40,br:8,bf:9,yf:10.5,nf:11.5,ny:16})+
-  `</svg>`+
-  `<div class="jprev" id="jprev"><span></span><span></span></div></div>`;
+const brands=["All","Samsung","OnePlus","Xiaomi / Poco","Nothing / CMF","Other"];
+const views=[["grid","Grid"],["spot","Spotlight"],["time","Timeline"],["shelf","Shelf"]];
 const evoEl=document.getElementById("evo"),pcount=document.getElementById("pcount");
-pcount.textContent=`${phones.length} phones · 2016–2026`;
-evoEl.innerHTML=
-  jSvg+
-  `<div class="evo-bar">${bList.map(([b,c])=>`<div class="evo-seg" style="width:${(c/phones.length*100).toFixed(1)}%;background:${bColors[b]}" title="${b}: ${c}" data-b="${b}"></div>`).join("")}</div>`+
-  `<div class="evo-leg">${bList.map(([b,c])=>`<button type="button" data-b="${b}"><i class="evo-dot" style="background:${bColors[b]}"></i>${b} (${c})</button>`).join("")}</div>`;
-let activeBrand="All";
-const visiblePhones=phones;
-function filterMap(){
-  evoEl.querySelectorAll(".jnode").forEach(n=>{
-    const b=brandOf(phones[+n.dataset.pi][0]);
-    n.style.opacity=activeBrand==="All"||b===activeBrand?"1":"0.22";
-  });
-  pcount.textContent=activeBrand==="All"?`${phones.length} phones · 2016–2026`:`${bCounts[activeBrand]} ${activeBrand} phones`;
+let activeBrand="All",newestFirst=true,activeView="spot",visiblePhones=[];
+evoEl.innerHTML=`<div class="pbar"><div class="chips" id="pchips" role="group" aria-label="Filter by brand"></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><div class="vtabs" id="pview" role="group" aria-label="Layout view"></div><button class="chip" id="psort" type="button"></button></div></div><div id="pwrap"></div>`;
+const pchips=document.getElementById("pchips"),pview=document.getElementById("pview"),psort=document.getElementById("psort"),pwrap=document.getElementById("pwrap");
+const cardHtml=(p,num,idx)=>{
+  const cur=!!p[2],price=S[p[0]]?.r.find(x=>x[0]==="Launch price")?.[1]||"";
+  const shortPrice=price?price.split(" (")[0]:"";
+  return `<button type="button" class="pcard${cur?" cur":""}" data-pi="${idx}">`+
+    `<div class="pcard-top">${cur?`<span class="pcard-cur"><i></i>Current</span>`:`<span>#${String(num).padStart(2,"0")}</span>`}<span>${p[1]}</span></div>`+
+    `<div class="pcard-art">${art(p[0])}</div>`+
+    `<div class="pcard-name">${p[0]}</div>`+
+    `<div class="pcard-sub">${shortPrice}</div>`+
+  `</button>`;
+};
+function renderGallery(){
+  const indexed=phones.map((p,i)=>({p,num:i+1}));
+  const ordered=newestFirst?[...indexed].reverse():indexed;
+  const filtered=activeBrand==="All"?ordered:ordered.filter(x=>brandOf(x.p[0])===activeBrand);
+  visiblePhones=filtered.map(x=>x.p);
+  pcount.textContent=activeBrand==="All"?`${phones.length} phones · 2016–2026`:`${filtered.length} of ${phones.length} phones`;
+  psort.textContent=newestFirst?"Newest first":"Oldest first";
+  pchips.innerHTML=brands.map(b=>`<button type="button" class="chip${b===activeBrand?" on":""}" data-b="${b}">${b}</button>`).join("");
+  pview.innerHTML=views.map(([k,lbl])=>`<button type="button" class="vtab${k===activeView?" on":""}" data-v="${k}">${lbl}</button>`).join("");
+  if(activeView==="spot"){
+    const curIdxIn=filtered.findIndex(x=>x.p[2]);
+    let spotHtml="";
+    const rest=[];
+    filtered.forEach((item,idx)=>{
+      if(idx===curIdxIn){
+        const d=S[item.p[0]],chip=d?.r.find(x=>x[0]==="Chipset")?.[1]||"",disp=d?.r.find(x=>x[0]==="Display")?.[1]||"",price=d?.r.find(x=>x[0]==="Launch price")?.[1]||"";
+        spotHtml=`<button type="button" class="pspot" data-pi="${idx}"><div class="pspot-art">${art(item.p[0])}</div><div class="pspot-info"><span class="pcard-cur"><i></i>Current Daily Driver · ${item.p[1]}</span><h3>${item.p[0]}</h3><div class="pspot-specs"><span class="dev-pill">${chip.split(",")[0]}</span><span class="dev-pill">${disp.split(",")[0]}</span><span class="dev-pill">${price.split(" (")[0]}</span></div></div></button>`;
+      }else rest.push([item,idx]);
+    });
+    pwrap.innerHTML=spotHtml+`<div class="pgrid">${rest.map(([it,idx])=>cardHtml(it.p,it.num,idx)).join("")}</div>`;
+  }else if(activeView==="time"){
+    pwrap.innerHTML=`<div class="ptline">${filtered.map(({p,num},idx)=>{
+      const cur=!!p[2],d=S[p[0]],chip=d?.r.find(x=>x[0]==="Chipset")?.[1]||"",price=d?.r.find(x=>x[0]==="Launch price")?.[1]||"";
+      return `<button type="button" class="ptrow${cur?" cur":""}" data-pi="${idx}"><div class="ptrow-art">${art(p[0])}</div><div class="ptrow-txt"><div class="ptrow-yr">${cur?"Current · ":""}${p[1]} · #${String(num).padStart(2,"0")}</div><div class="ptrow-nm">${p[0]}</div><div class="ptrow-sp">${chip.split(",")[0]}${price?` · ${price.split(" (")[0]}`:""}</div></div></button>`;
+    }).join("")}</div>`;
+  }else if(activeView==="shelf"){
+    pwrap.innerHTML=`<div class="pshelf">${filtered.map(({p,num},idx)=>cardHtml(p,num,idx)).join("")}</div>`;
+  }else{
+    pwrap.innerHTML=`<div class="pgrid">${filtered.map(({p,num},idx)=>cardHtml(p,num,idx)).join("")}</div>`;
+  }
 }
-evoEl.addEventListener("click",e=>{
-  const j=e.target.closest(".jnode");
-  if(j){openSheet(+j.dataset.pi,j);return}
-  const t=e.target.closest("[data-b]");if(!t)return;
-  activeBrand=activeBrand===t.dataset.b?"All":t.dataset.b;
-  filterMap();
-});
-evoEl.addEventListener("keydown",e=>{
-  if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("jnode")){e.preventDefault();openSheet(+e.target.dataset.pi,e.target)}
-});
+pchips.addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;activeBrand=b.dataset.b;renderGallery()});
+pview.addEventListener("click",e=>{const v=e.target.closest("[data-v]");if(!v)return;activeView=v.dataset.v;renderGallery()});
+psort.addEventListener("click",()=>{newestFirst=!newestFirst;renderGallery()});
+pwrap.addEventListener("click",e=>{const c=e.target.closest("[data-pi]");if(c)openSheet(+c.dataset.pi,c)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 const r=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)"),tc=document.getElementById("tc");
@@ -525,14 +526,7 @@ const S={
 "Samsung Galaxy S25 Ultra":{t:"Samsung Galaxy S25 Ultra",s:"Titanium Gray",r:[["Launched","22 Jan 2025"],["Launch price","₹1,29,999 (12/256 GB)"],["Chipset","Snapdragon 8 Elite for Galaxy, 3 nm"],["Display",'6.9" Dynamic AMOLED 2X, 120Hz, 1440×3120'],["RAM / Storage","12 GB / 256 GB–1 TB"],["Camera","200 MP + 50 MP + 50 MP (5x tele) + 10 MP (3x tele) rear, 12 MP front"],["Battery","5000 mAh, 45W"]]},
 "OnePlus 15R":{t:"OnePlus 15R",s:"",r:[["Launched","17 Dec 2025"],["Launch price","₹47,999 (12/256 GB)"],["Chipset","Snapdragon 8 Gen 5, 3 nm"],["Display",'6.83" AMOLED, up to 165Hz, 1272×2800'],["RAM / Storage","12 GB / 256–512 GB"],["Camera","50 MP + 8 MP rear, 32 MP front"],["Battery","7400 mAh, 80W"]]}
 };
-const jprev=document.getElementById("jprev");
-const setPrev=i=>{
-  const p=phones[i],d=S[p[0]],chip=d?.r.find(x=>x[0]==="Chipset")?.[1]||"",price=d?.r.find(x=>x[0]==="Launch price")?.[1]||"";
-  jprev.innerHTML=`<span><strong>Level ${i+1}:</strong> ${p[0]} (${p[1]})${chip?` · ${chip.split(",")[0]}`:""}</span><span>${price}</span>`;
-};
-setPrev(phones.length-1);
-document.getElementById("evo").addEventListener("pointerover",e=>{const j=e.target.closest(".jnode");if(j)setPrev(+j.dataset.pi)});
-document.getElementById("evo").addEventListener("focusin",e=>{const j=e.target.closest(".jnode");if(j)setPrev(+j.dataset.pi)});
+renderGallery();
 const ov=document.getElementById("ov"),stg=document.getElementById("stg"),sprev=document.getElementById("sprev"),snext=document.getElementById("snext"),spos=document.getElementById("spos"),sx=document.getElementById("sx"),scopy=document.getElementById("scopy");
 const rm=matchMedia("(prefers-reduced-motion: reduce)");
 let last=null,hot=null,curIdx=-1;
@@ -569,7 +563,7 @@ function closeSheet(){
 function openFromHash(){
   const h=location.hash.slice(1);if(!h)return;
   const idx=visiblePhones.findIndex(p=>slug(p[0])===h);
-  if(idx!==-1)openSheet(idx,evoEl.querySelector(`.jnode[data-pi="${idx}"]`));
+  if(idx!==-1)openSheet(idx,pwrap.querySelector(`[data-pi="${idx}"]`));
 }
 openFromHash();
 window.addEventListener("hashchange",openFromHash);
