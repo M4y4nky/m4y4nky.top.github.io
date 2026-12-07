@@ -153,6 +153,9 @@ h2{font-size:15px;font-weight:500;color:var(--ac);margin:72px 0 8px}
 .jwrap{padding-top:4px}
 .jhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12.5px;color:var(--dim)}
 .jmap{display:block;width:100%;height:auto;overflow:visible}
+.only-desk{display:none!important}
+@media(min-width:640px){.only-mob{display:none!important}.only-desk{display:block!important}}
+@media(max-width:639px){main{padding:40px 16px 80px}.dev,.evo,.hl-flow{padding:13px}.jprev{flex-direction:column;gap:2px}}
 .jnode{cursor:pointer}
 .jnode .bub,.jnode .gloss{transition:transform .2s;transform-box:fill-box;transform-origin:center}
 .jnode:hover .bub,.jnode:hover .gloss{transform:scale(1.16)}
@@ -381,25 +384,46 @@ const devPills={
 };
 document.getElementById("devs").innerHTML=devs.map(d=>
 `<section class="dev rv"><div class="dev-head"><h3>${d.t}</h3><div class="s">${d.s}</div></div><div class="dev-stage">${devIcos[d.t]}</div>${d.r.map(x=>`<div class="row"><span>${x[0]}</span><span>${Array.isArray(x[1])?x[1].join("<br>"):x[1]}</span></div>`).join("")}<div class="dev-pills">${devPills[d.t].map(p=>`<span class="dev-pill"><strong>${p[0]}</strong> ${p[1]}</span>`).join("")}</div></section>`).join("");
-const hlFlow=`<div class="hl-flow"><svg viewBox="0 0 640 120" role="img" aria-label="Homelab architecture flow">`+
-  `<defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2b5cff"/><stop offset="50%" stop-color="#22c55e"/><stop offset="100%" stop-color="#2b5cff"/></linearGradient></defs>`+
-  `<path d="M150 60H235M405 60C435 60 435 32 465 32M405 60C435 60 435 88 465 88" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>`+
-  `<path class="jflow" d="M150 60H235M405 60C435 60 435 32 465 32M405 60C435 60 435 88 465 88" fill="none" stroke="url(#hlg)" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>`+
-  `<rect x="12" y="34" width="138" height="52" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
-  `<text x="81" y="56" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fg)">Client Devices</text>`+
-  `<text x="81" y="72" text-anchor="middle" font-size="10" fill="var(--dim)">Laptop · S25 Ultra</text>`+
-  `<rect x="235" y="28" width="170" height="64" rx="14" fill="var(--bg)" stroke="#22c55e" stroke-width="1.8"/>`+
-  `<circle cx="250" cy="44" r="3.5" fill="#22c55e"/>`+
-  `<text x="323" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">OptiPlex 5060 SFF</text>`+
-  `<text x="320" y="65" text-anchor="middle" font-size="10" fill="var(--dim)">TrueNAS SCALE 25.10.7</text>`+
-  `<text x="320" y="80" text-anchor="middle" font-size="9.5" fill="var(--ac)">i5-8500T · 32GB DDR4</text>`+
-  `<rect x="465" y="10" width="163" height="44" rx="11" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
-  `<text x="546" y="29" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fg)">512GB NVMe Pool</text>`+
-  `<text x="546" y="43" text-anchor="middle" font-size="9.5" fill="var(--dim)">Docker &amp; Self-Hosted Apps</text>`+
-  `<rect x="465" y="66" width="163" height="44" rx="11" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
-  `<text x="546" y="85" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fg)">2×2TB ZFS Mirror</text>`+
-  `<text x="546" y="99" text-anchor="middle" font-size="9.5" fill="var(--dim)">Media, Photos &amp; Backups</text>`+
-`</svg></div>`;
+const hlFlow=`<div class="hl-flow">`+
+  `<svg class="only-desk" viewBox="0 0 640 120" role="img" aria-label="Homelab architecture flow">`+
+    `<defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2b5cff"/><stop offset="50%" stop-color="#22c55e"/><stop offset="100%" stop-color="#2b5cff"/></linearGradient></defs>`+
+    `<path d="M150 60H235M405 60C435 60 435 32 465 32M405 60C435 60 435 88 465 88" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>`+
+    `<path class="jflow" d="M150 60H235M405 60C435 60 435 32 465 32M405 60C435 60 435 88 465 88" fill="none" stroke="url(#hlg)" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>`+
+    `<rect x="12" y="34" width="138" height="52" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
+    `<text x="81" y="56" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fg)">Client Devices</text>`+
+    `<text x="81" y="72" text-anchor="middle" font-size="10" fill="var(--dim)">Laptop · S25 Ultra</text>`+
+    `<rect x="235" y="28" width="170" height="64" rx="14" fill="var(--bg)" stroke="#22c55e" stroke-width="1.8"/>`+
+    `<circle cx="250" cy="44" r="3.5" fill="#22c55e"/>`+
+    `<text x="323" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">OptiPlex 5060 SFF</text>`+
+    `<text x="320" y="65" text-anchor="middle" font-size="10" fill="var(--dim)">TrueNAS SCALE 25.10.7</text>`+
+    `<text x="320" y="80" text-anchor="middle" font-size="9.5" fill="var(--ac)">i5-8500T · 32GB DDR4</text>`+
+    `<rect x="465" y="10" width="163" height="44" rx="11" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
+    `<text x="546" y="29" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fg)">512GB NVMe Pool</text>`+
+    `<text x="546" y="43" text-anchor="middle" font-size="9.5" fill="var(--dim)">Docker &amp; Self-Hosted Apps</text>`+
+    `<rect x="465" y="66" width="163" height="44" rx="11" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
+    `<text x="546" y="85" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fg)">2×2TB ZFS Mirror</text>`+
+    `<text x="546" y="99" text-anchor="middle" font-size="9.5" fill="var(--dim)">Media, Photos &amp; Backups</text>`+
+  `</svg>`+
+  `<svg class="only-mob" viewBox="0 0 320 264" role="img" aria-label="Homelab architecture flow">`+
+    `<defs><linearGradient id="hlgm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b5cff"/><stop offset="50%" stop-color="#22c55e"/><stop offset="100%" stop-color="#2b5cff"/></linearGradient></defs>`+
+    `<path d="M160 56V82M160 150C160 168 82 162 82 184M160 150C160 168 238 162 238 184" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>`+
+    `<path class="jflow" d="M160 56V82M160 150C160 168 82 162 82 184M160 150C160 168 238 162 238 184" fill="none" stroke="url(#hlgm)" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>`+
+    `<rect x="24" y="6" width="272" height="50" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
+    `<text x="160" y="27" text-anchor="middle" font-size="13" font-weight="600" fill="var(--fg)">Client Devices</text>`+
+    `<text x="160" y="44" text-anchor="middle" font-size="11" fill="var(--dim)">Laptop · Galaxy S25 Ultra</text>`+
+    `<rect x="24" y="82" width="272" height="68" rx="14" fill="var(--bg)" stroke="#22c55e" stroke-width="1.8"/>`+
+    `<circle cx="44" cy="103" r="4" fill="#22c55e"/>`+
+    `<text x="162" y="106" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--fg)">OptiPlex 5060 SFF</text>`+
+    `<text x="160" y="124" text-anchor="middle" font-size="11.5" fill="var(--dim)">TrueNAS SCALE 25.10.7</text>`+
+    `<text x="160" y="140" text-anchor="middle" font-size="11" fill="var(--ac)">i5-8500T · 32GB DDR4</text>`+
+    `<rect x="8" y="184" width="146" height="68" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
+    `<text x="81" y="211" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">512GB NVMe</text>`+
+    `<text x="81" y="229" text-anchor="middle" font-size="10.5" fill="var(--dim)">Docker &amp; Apps</text>`+
+    `<rect x="166" y="184" width="146" height="68" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
+    `<text x="239" y="211" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">2×2TB Mirror</text>`+
+    `<text x="239" y="229" text-anchor="middle" font-size="10.5" fill="var(--dim)">Media &amp; Backups</text>`+
+  `</svg>`+
+`</div>`;
 const homelab=[
   ["TrueNAS SCALE 25.10.7","Main NAS & container host running 24/7 on the Dell OptiPlex 5060 SFF."],
   ["Mirrored Storage","2×2TB 3.5\" HDD ZFS mirror for backups & media, plus 512GB NVMe for fast app data."],
@@ -412,28 +436,41 @@ const bColors={"OnePlus":"#eb0028","Xiaomi / Poco":"#ff6900","Samsung":"#2b5cff"
 const bCounts={};phones.forEach(p=>{const b=brandOf(p[0]);bCounts[b]=(bCounts[b]||0)+1});
 const bList=Object.entries(bCounts).sort((a,b)=>b[1]-a[1]);
 const shortN=n=>n.replace("Samsung Galaxy ","").replace("Redmi ","").replace("Nothing ","").replace("Lava ","");
+const renderNodes=(pts,sz)=>pts.map(([x,y,p],i)=>{
+  const col=bColors[brandOf(p[0])],cur=!!p[2],r=cur?sz.rc:sz.r,pw=cur?sz.pwc:sz.pw,ph=cur?sz.phc:sz.ph;
+  const mini=art(p[0]).replace("<svg ",`<svg x="${x-pw/2}" y="${y-ph/2}" width="${pw}" height="${ph}" `);
+  return `<g class="jnode" data-pi="${i}" tabindex="0" role="button" aria-label="Level ${i+1}: ${p[0]} (${p[1]})">`+
+    (cur?`<circle class="jpulse" cx="${x}" cy="${y}" r="${r+3}" fill="none" stroke="#22c55e" stroke-width="2.5"/><path d="M${x-7} ${y-r-5}l3-7 4 4 4-4 3 7z" fill="#f59e0b"/>`:"")+
+    `<circle class="bub" cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="${col}" stroke-width="3"/>`+
+    mini+
+    `<circle cx="${x+r*.68}" cy="${y+r*.68}" r="${sz.br}" fill="${col}" stroke="var(--bg)" stroke-width="1.5"/>`+
+    `<text x="${x+r*.68}" y="${y+r*.68+3}" text-anchor="middle" font-size="${sz.bf}" font-weight="700" fill="#fff">${i+1}</text>`+
+    `<text x="${x}" y="${cur?y-r-15:y-r-7}" text-anchor="middle" font-size="${sz.yf}" font-weight="${cur?700:500}" fill="${cur?"#22c55e":"var(--dim)"}">${cur?"NOW · 2026":i===0?"START · 2016":p[1]}</text>`+
+    `<text x="${x}" y="${y+r+sz.ny}" text-anchor="middle" font-size="${sz.nf}" font-weight="${cur?700:500}" fill="var(--fg)">${shortN(p[0])}</text>`+
+  `</g>`;
+}).join("");
 const xs=[76,198,320,442,564],ys=[64,182,300];
 const pts=phones.map((p,i)=>{const r=Math.floor(i/5),c=i%5,col=r%2===0?c:4-c;return [xs[col],ys[r],p]});
 const jPath=`M${xs[0]} ${ys[0]} H${xs[4]} C618 ${ys[0]},618 ${ys[1]},${xs[4]} ${ys[1]} H${xs[0]} C22 ${ys[1]},22 ${ys[2]},${xs[0]} ${ys[2]} H${xs[4]}`;
+const xsM=[62,170,278],ysM=[64,178,292,406,520];
+const ptsM=phones.map((p,i)=>{const r=Math.floor(i/3),c=i%3,col=r%2===0?c:2-c;return [xsM[col],ysM[r],p]});
+const jPathM=`M${xsM[0]} ${ysM[0]} H${xsM[2]} C326 ${ysM[0]},326 ${ysM[1]},${xsM[2]} ${ysM[1]} H${xsM[0]} C14 ${ysM[1]},14 ${ysM[2]},${xsM[0]} ${ysM[2]} H${xsM[2]} C326 ${ysM[2]},326 ${ysM[3]},${xsM[2]} ${ysM[3]} H${xsM[0]} C14 ${ysM[3]},14 ${ysM[4]},${xsM[0]} ${ysM[4]} H${xsM[2]}`;
 const jSvg=`<div class="jwrap"><div class="jhead"><span>Journey Map · Level 1 (2016) &rarr; Level ${phones.length} (2026)</span><span>Tap any level</span></div>`+
-  `<svg class="jmap" viewBox="0 0 640 360" role="img" aria-label="Phone upgrade journey map from 2016 to 2026">`+
-  `<defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22c55e"/><stop offset="50%" stop-color="#2b5cff"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>`+
-  `<path d="${jPath}" fill="none" stroke="var(--line)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`+
-  `<path class="jflow" d="${jPath}" fill="none" stroke="url(#jg)" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>`+
-  `<path d="M598 118l4 9 5-8M36 236l-4 9-5-8" fill="none" stroke="var(--dim)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>`+
-  pts.map(([x,y,p],i)=>{
-    const col=bColors[brandOf(p[0])],cur=!!p[2],r=cur?25:22,pw=cur?19:17,ph=cur?38:34;
-    const mini=art(p[0]).replace("<svg ",`<svg x="${x-pw/2}" y="${y-ph/2}" width="${pw}" height="${ph}" `);
-    return `<g class="jnode" data-pi="${i}" tabindex="0" role="button" aria-label="Level ${i+1}: ${p[0]} (${p[1]})">`+
-      (cur?`<circle class="jpulse" cx="${x}" cy="${y}" r="28" fill="none" stroke="#22c55e" stroke-width="2.5"/><path d="M${x-7} ${y-30}l3-7 4 4 4-4 3 7z" fill="#f59e0b"/>`:"")+
-      `<circle class="bub" cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="${col}" stroke-width="3"/>`+
-      mini+
-      `<circle cx="${x+r*.68}" cy="${y+r*.68}" r="7.5" fill="${col}" stroke="var(--bg)" stroke-width="1.5"/>`+
-      `<text x="${x+r*.68}" y="${y+r*.68+3}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${i+1}</text>`+
-      `<text x="${x}" y="${cur?y-40:y-29}" text-anchor="middle" font-size="10" font-weight="${cur?700:500}" fill="${cur?"#22c55e":"var(--dim)"}">${cur?"NOW · 2026":i===0?"START · 2016":p[1]}</text>`+
-      `<text x="${x}" y="${y+r+15}" text-anchor="middle" font-size="11" font-weight="${cur?700:500}" fill="var(--fg)">${shortN(p[0])}</text>`+
-    `</g>`;
-  }).join("")+`</svg><div class="jprev" id="jprev"><span></span><span></span></div></div>`;
+  `<svg class="jmap only-desk" viewBox="0 0 640 360" role="img" aria-label="Phone upgrade journey map from 2016 to 2026">`+
+    `<defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22c55e"/><stop offset="50%" stop-color="#2b5cff"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>`+
+    `<path d="${jPath}" fill="none" stroke="var(--line)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path class="jflow" d="${jPath}" fill="none" stroke="url(#jg)" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>`+
+    `<path d="M598 118l4 9 5-8M36 236l-4 9-5-8" fill="none" stroke="var(--dim)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>`+
+    renderNodes(pts,{r:22,rc:25,pw:17,ph:34,pwc:19,phc:38,br:7.5,bf:8.5,yf:10,nf:11,ny:15})+
+  `</svg>`+
+  `<svg class="jmap only-mob" viewBox="0 0 340 580" role="img" aria-label="Phone upgrade journey map from 2016 to 2026">`+
+    `<defs><linearGradient id="jgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22c55e"/><stop offset="50%" stop-color="#2b5cff"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>`+
+    `<path d="${jPathM}" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path class="jflow" d="${jPathM}" fill="none" stroke="url(#jgm)" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>`+
+    `<path d="M308 116l4 9 5-8M32 230l-4 9-5-8M308 344l4 9 5-8M32 458l-4 9-5-8" fill="none" stroke="var(--dim)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>`+
+    renderNodes(ptsM,{r:24,rc:27,pw:18,ph:36,pwc:20,phc:40,br:8,bf:9,yf:10.5,nf:11.5,ny:16})+
+  `</svg>`+
+  `<div class="jprev" id="jprev"><span></span><span></span></div></div>`;
 const evoEl=document.getElementById("evo"),pcount=document.getElementById("pcount");
 pcount.textContent=`${phones.length} phones · 2016–2026`;
 evoEl.innerHTML=
