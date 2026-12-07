@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://m4y4nky.top/sitemap.xml
