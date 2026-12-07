@@ -42,9 +42,18 @@ main{position:relative;max-width:680px;margin:0 auto;padding:56px 24px 96px;anim
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 h1{font-size:clamp(46px,13vw,104px);font-weight:600;letter-spacing:-.055em;line-height:.95}
 h2{font-size:15px;font-weight:500;color:var(--ac);margin:72px 0 8px}
-.dev{margin-top:36px}
-.dev h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
-.dev .s{color:var(--dim);font-size:15px;margin-bottom:10px}
+.dev{margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:18px;transition:border-color .2s}
+.dev:hover{border-color:var(--ac)}
+.dev-head{margin-bottom:10px}
+.dev-stage{margin:10px 0 12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(127,127,140,.04)}
+.dev-stage svg.dsvg{display:block;width:100%;height:auto;overflow:visible}
+.dev-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.dev-pill{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums}
+.dev-pill strong{color:var(--fg);font-weight:600}
+.hl-flow{grid-column:1 / -1;border:1px solid var(--line);border-radius:16px;padding:16px}
+.hl-flow svg{display:block;width:100%;height:auto;overflow:visible}
+.dev h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.dev .s{color:var(--dim);font-size:14.5px}
 .row{display:flex;justify-content:space-between;gap:24px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
 .row span:first-child{color:var(--dim);flex:none}
 .row span:last-child{text-align:right}
@@ -67,7 +76,7 @@ h2{font-size:15px;font-weight:500;color:var(--ac);margin:72px 0 8px}
 @media(hover:hover){.row:hover span:first-child{color:var(--ac)}.ph:not(.cur):hover{color:var(--ac)}}
 .note{display:block;padding-left:17px;font-weight:400;font-size:14px;color:var(--dim);margin-top:2px}
 @media(min-width:760px){#theme{top:28px;right:40px}main{padding-top:96px}.row,.ph{font-size:16px}}
-@media(min-width:1000px){main{max-width:1040px}#devs{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;align-items:start}.dev{margin-top:28px}#phones{columns:2;column-gap:48px}}
+@media(min-width:1000px){main{max-width:1040px}#devs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}.dev{margin-top:16px}#phones{columns:2;column-gap:48px}}
 @media print{#theme{display:none}main{max-width:none;padding:0;animation:none}.js .rv{opacity:1;transform:none}#devs{display:block}#phones{columns:2}:root{--bg:#fff;--fg:#111;--dim:#555;--line:#ccc;--ac:#111}}
 @media(prefers-reduced-motion:reduce){body{transition:none}.js .rv{opacity:1;transform:none;transition:none}main{animation:none}html{scroll-behavior:auto}}
 .ph{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -129,6 +138,34 @@ h2{font-size:15px;font-weight:500;color:var(--ac);margin:72px 0 8px}
 .copy-btn{appearance:none;border:1px solid var(--line);background:none;color:var(--dim);font:500 12.5px/1 Inter,system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;margin-left:8px;vertical-align:middle;transition:border-color .2s,color .2s}
 .copy-btn:hover{border-color:var(--ac);color:var(--ac)}
 .copy-btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.evo{margin:14px 0 18px;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.evo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 16px}
+@media(min-width:760px){.evo-grid{grid-template-columns:repeat(4,1fr)}}
+.evo-k{font-size:12px;color:var(--dim)}
+.evo-v{font-size:14.5px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.evo-bar{display:flex;height:6px;border-radius:999px;overflow:hidden;gap:2px;margin-top:14px}
+.evo-seg{height:100%;border-radius:999px;cursor:pointer;transition:opacity .2s}
+.evo-seg:hover{opacity:.75}
+.evo-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:var(--dim)}
+.evo-leg button{appearance:none;border:none;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.evo-leg button:hover{color:var(--fg)}
+.evo-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.jwrap{padding-top:4px}
+.jhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12.5px;color:var(--dim)}
+.jmap{display:block;width:100%;height:auto;overflow:visible}
+.jnode{cursor:pointer}
+.jnode .bub,.jnode .gloss{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.jnode:hover .bub,.jnode:hover .gloss{transform:scale(1.16)}
+.jnode .bub{filter:drop-shadow(0 3px 5px rgba(0,0,0,.22))}
+.jnode:focus-visible{outline:none}
+.jnode:focus-visible .bub{stroke:var(--fg);stroke-width:2.5}
+.jflow{animation:jf 1.4s linear infinite}
+@keyframes jf{to{stroke-dashoffset:-26}}
+.jprev{margin-top:8px;font-size:12.5px;color:var(--dim);min-height:1.4em;display:flex;justify-content:space-between;gap:8px}
+.jprev strong{color:var(--fg);font-weight:600}
+.jpulse{animation:jp 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes jp{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){.jpulse,.jflow{animation:none}}
 footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:var(--dim)}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--ac)}
@@ -163,11 +200,7 @@ footer a:hover{color:var(--ac)}
   <h2>Phones I've owned</h2>
   <span class="meta-count" id="pcount"></span>
 </div>
-<div class="toolbar" id="ptool">
-  <div class="chips" id="pbrand" role="group" aria-label="Filter by brand"></div>
-  <button class="chip" id="psort" type="button" aria-label="Toggle sort order">Oldest first</button>
-</div>
-<div id="phones"></div>
+<div class="evo rv" id="evo"></div>
 
 <footer>
   <span>m4y4nky.top</span>
@@ -270,7 +303,7 @@ const art=n=>{
 };
 const devs=[
 {t:"Home Server",s:"M4y4nky-Home-Server",r:[
-["Host","Dell OptiPlex 5060 SFF"],["CPU","i5-8500T, 6c/6t"],["RAM","32GB DDR4 2666MHz"],
+["Host","Dell OptiPlex 5060 SFF"],["CPU","i5-8500T, 6c/6t"],["RAM","32GB (4×8GB) DDR4 2666MHz"],
 ["OS","TrueNAS SCALE 25.10.7"],
 ["Storage",["128GB SATA SSD (boot)","512GB NVMe (apps)",'2×2TB HDD 3.5" (mirror)','2.5" external HDD']]]},
 {t:"Laptop",s:"Acer Aspire 7 (A715-76G)",r:[
@@ -288,34 +321,144 @@ const phones=[
 ["OnePlus 13","2026"],
 ["Samsung Galaxy S25 Ultra","2026","Current"]
 ];
+const callout=(x1,x2,y,k,v,c="var(--ac)")=>
+  `<path d="M${x1} ${y}H${x2}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 2"/>`+
+  `<circle cx="${x1}" cy="${y}" r="2.2" fill="${c}"/>`+
+  `<rect x="${x2}" y="${y-10}" width="${254-x2}" height="20" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>`+
+  `<text x="${x2+7}" y="${y+3.5}" font-size="9" font-weight="600" fill="${c}">${k}</text>`+
+  `<text x="${248}" y="${y+3.5}" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--fg)">${v}</text>`;
+const devIcos={
+  "Home Server":`<svg class="dsvg" viewBox="0 0 260 130" role="img" aria-label="Dell OptiPlex 5060 SFF hardware specs">`+
+    `<defs><linearGradient id="ops" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b1e24"/><stop offset="1" stop-color="#0d0e11"/></linearGradient>`+
+    `<pattern id="opm" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#131519"/><path d="M0 0L5 5M5 0L0 5" stroke="#262a33" stroke-width=".9"/></pattern></defs>`+
+    `<polygon points="22,15 39,8 39,118 22,111" fill="url(#ops)" stroke="#2c3038" stroke-width=".9" stroke-linejoin="round"/>`+
+    `<rect x="39" y="8" width="35" height="110" rx="1.5" fill="#181a1f" stroke="#3a3e48" stroke-width="1"/>`+
+    `<rect x="40" y="9" width="33" height="108" fill="url(#opm)"/>`+
+    `<rect x="51" y="9" width="22" height="60" fill="#22252c" stroke="#2f333c" stroke-width=".6"/>`+
+    `<path d="M56 17h17" stroke="#16181d" stroke-width=".7"/>`+
+    `<text x="72" y="11.5" text-anchor="end" font-size="1.8" fill="#8b929e">OptiPlex 5060</text>`+
+    `<circle cx="59" cy="14.5" r="1.7" fill="#17191e" stroke="#4b515e" stroke-width=".5"/><circle cx="59" cy="14.5" r=".7" fill="#22c55e"/>`+
+    `<rect x="52.5" y="10.5" width="2.4" height="44" rx=".5" fill="#121418" stroke="#323640" stroke-width=".4"/>`+
+    `<rect x="63" y="19" width="1.4" height="8" rx=".4" fill="#0b0c0e" stroke="#3f4451" stroke-width=".4"/>`+
+    `<circle cx="63.7" cy="31" r="1.1" fill="#0b0c0e" stroke="#4b5563" stroke-width=".4"/>`+
+    `<rect x="61.5" y="35.5" width="2" height="4.5" rx=".4" fill="#0b0c0e" stroke="#4b5563" stroke-width=".4"/><rect x="65" y="35.5" width="2" height="4.5" rx=".4" fill="#0b0c0e" stroke="#4b5563" stroke-width=".4"/>`+
+    `<rect x="61.5" y="42.5" width="2" height="4.8" rx=".4" fill="#0b0c0e" stroke="#2b5cff" stroke-width=".5"/><rect x="65" y="42.5" width="2" height="4.8" rx=".4" fill="#0b0c0e" stroke="#2b5cff" stroke-width=".5"/>`+
+    `<rect x="65" y="107" width="8" height="9" rx=".8" fill="#1a1d23" stroke="#2c3038" stroke-width=".5"/>`+
+    `<text x="50" y="128" text-anchor="middle" font-size="7.5" fill="var(--dim)">OptiPlex 5060 SFF</text>`+
+    callout(78,100,24,"CPU","i5-8500T · 6c")+
+    callout(78,100,50,"RAM","32GB (4×8GB)","#22c55e")+
+    callout(78,100,76,"NVMe","512GB + 128GB")+
+    callout(78,100,102,"HDD","2×2TB Mirror","#22c55e")+
+  `</svg>`,
+  "Laptop":`<svg class="dsvg" viewBox="0 0 260 130" role="img" aria-label="Acer Aspire 7 laptop hardware specs">`+
+    `<rect x="13" y="18" width="98" height="55" rx="3" fill="#181a1f" stroke="#3a3d46" stroke-width="1.3"/>`+
+    `<rect x="16" y="21" width="92" height="47" rx="1.5" fill="#0d1117"/>`+
+    `<circle cx="62" cy="19.5" r=".8" fill="#4b5563"/><text x="62" y="71.2" text-anchor="middle" font-size="3.2" font-weight="700" fill="#6b7280">acer</text>`+
+    `<rect x="22" y="26" width="34" height="4.5" rx="1.2" fill="#2b5cff" opacity=".85"/><rect x="22" y="34" width="54" height="2.8" rx="1" fill="#374151"/><rect x="22" y="39.5" width="42" height="2.8" rx="1" fill="#374151"/><rect x="22" y="48" width="24" height="11" rx="2" fill="#22c55e" opacity=".25" stroke="#22c55e" stroke-width=".7"/>`+
+    `<rect x="30" y="73" width="64" height="2.5" rx="1" fill="#111318"/>`+
+    `<path d="M13 75.5h98l9 28H4z" fill="#23262e" stroke="#3a3d46" stroke-width="1.1" stroke-linejoin="round"/>`+
+    `<path d="M17 79.5h65l3 11H14z" fill="#14161b"/><path d="M84 79.5h22l3 11H86z" fill="#14161b"/>`+
+    `<rect x="42" y="93" width="26" height="7.5" rx="1.5" fill="#181a1f" stroke="#343844" stroke-width=".7"/>`+
+    `<path d="M4 103.5h116l-2 3.5H6z" fill="#2d313b"/>`+
+    `<text x="62" y="121" text-anchor="middle" font-size="7.5" fill="var(--dim)">Acer Aspire 7 (15.6")</text>`+
+    callout(120,134,24,"CPU","i5-12450H")+
+    callout(120,134,50,"GPU","RTX 3050 4GB","#22c55e")+
+    callout(120,134,76,"RAM","16GB DDR4")+
+    callout(120,134,102,"SSD","1TB 980 PRO","#22c55e")+
+  `</svg>`,
+  "Phone":`<svg class="dsvg" viewBox="0 0 260 130" role="img" aria-label="Samsung Galaxy S25 Ultra hardware specs">`+
+    art("Samsung Galaxy S25 Ultra").replace("<svg ",`<svg x="28" y="8" width="52" height="110" preserveAspectRatio="none" `)+
+    callout(84,104,24,"SoC","8 Elite")+
+    callout(84,104,50,"RAM","12GB · 256GB","#22c55e")+
+    callout(84,104,76,"Panel",'6.9" 120Hz')+
+    callout(84,104,102,"Cell","5000mAh · 45W","#22c55e")+
+  `</svg>`
+};
+const devPills={
+  "Home Server":[["Boot","128GB SSD"],["Apps","512GB NVMe"],["Data","2×2TB Mirror"],["Backup","Ext HDD"]],
+  "Laptop":[["CPU","8c/12t"],["GPU","RTX 3050"],["NVMe","1TB 980 PRO"]],
+  "Phone":[["SoC","8 Elite"],["Panel",'6.9" 120Hz'],["Cell","5000mAh"]]
+};
 document.getElementById("devs").innerHTML=devs.map(d=>
-`<section class="dev rv"><h3>${d.t}</h3><div class="s">${d.s}</div>${d.r.map(x=>`<div class="row"><span>${x[0]}</span><span>${Array.isArray(x[1])?x[1].join("<br>"):x[1]}</span></div>`).join("")}</section>`).join("");
+`<section class="dev rv"><div class="dev-head"><h3>${d.t}</h3><div class="s">${d.s}</div></div><div class="dev-stage">${devIcos[d.t]}</div>${d.r.map(x=>`<div class="row"><span>${x[0]}</span><span>${Array.isArray(x[1])?x[1].join("<br>"):x[1]}</span></div>`).join("")}<div class="dev-pills">${devPills[d.t].map(p=>`<span class="dev-pill"><strong>${p[0]}</strong> ${p[1]}</span>`).join("")}</div></section>`).join("");
+const hlFlow=`<div class="hl-flow"><svg viewBox="0 0 640 120" role="img" aria-label="Homelab architecture flow">`+
+  `<defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2b5cff"/><stop offset="50%" stop-color="#22c55e"/><stop offset="100%" stop-color="#2b5cff"/></linearGradient></defs>`+
+  `<path d="M150 60H235M405 60C435 60 435 32 465 32M405 60C435 60 435 88 465 88" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>`+
+  `<path class="jflow" d="M150 60H235M405 60C435 60 435 32 465 32M405 60C435 60 435 88 465 88" fill="none" stroke="url(#hlg)" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>`+
+  `<rect x="12" y="34" width="138" height="52" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
+  `<text x="81" y="56" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fg)">Client Devices</text>`+
+  `<text x="81" y="72" text-anchor="middle" font-size="10" fill="var(--dim)">Laptop · S25 Ultra</text>`+
+  `<rect x="235" y="28" width="170" height="64" rx="14" fill="var(--bg)" stroke="#22c55e" stroke-width="1.8"/>`+
+  `<circle cx="250" cy="44" r="3.5" fill="#22c55e"/>`+
+  `<text x="323" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">OptiPlex 5060 SFF</text>`+
+  `<text x="320" y="65" text-anchor="middle" font-size="10" fill="var(--dim)">TrueNAS SCALE 25.10.7</text>`+
+  `<text x="320" y="80" text-anchor="middle" font-size="9.5" fill="var(--ac)">i5-8500T · 32GB DDR4</text>`+
+  `<rect x="465" y="10" width="163" height="44" rx="11" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
+  `<text x="546" y="29" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fg)">512GB NVMe Pool</text>`+
+  `<text x="546" y="43" text-anchor="middle" font-size="9.5" fill="var(--dim)">Docker &amp; Self-Hosted Apps</text>`+
+  `<rect x="465" y="66" width="163" height="44" rx="11" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`+
+  `<text x="546" y="85" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fg)">2×2TB ZFS Mirror</text>`+
+  `<text x="546" y="99" text-anchor="middle" font-size="9.5" fill="var(--dim)">Media, Photos &amp; Backups</text>`+
+`</svg></div>`;
 const homelab=[
   ["TrueNAS SCALE 25.10.7","Main NAS & container host running 24/7 on the Dell OptiPlex 5060 SFF."],
   ["Mirrored Storage","2×2TB 3.5\" HDD ZFS mirror for backups & media, plus 512GB NVMe for fast app data."],
   ["Self-Hosted Apps","Docker containers for media streaming, photo backups, and local network utilities."],
   ["Remote Access","Encrypted private access to home services & storage from laptop and phone."]
 ];
-document.getElementById("hl").innerHTML=homelab.map(h=>`<div class="hl-card"><h4>${h[0]}</h4><p>${h[1]}</p></div>`).join("");
+document.getElementById("hl").innerHTML=hlFlow+homelab.map(h=>`<div class="hl-card"><h4>${h[0]}</h4><p>${h[1]}</p></div>`).join("");
 const brandOf=n=>n.startsWith("Samsung")?"Samsung":n.startsWith("OnePlus")?"OnePlus":/^(Redmi|POCO|Poco)/.test(n)?"Xiaomi / Poco":/^(Nothing|CMF)/.test(n)?"Nothing / CMF":"Other";
-const brands=["All","Samsung","OnePlus","Xiaomi / Poco","Nothing / CMF","Other"];
-let activeBrand="All",newestFirst=true,visiblePhones=[];
-const pcount=document.getElementById("pcount"),pbrand=document.getElementById("pbrand"),psort=document.getElementById("psort"),pl=document.getElementById("phones");
-function renderPhones(instant){
-  const base=newestFirst?[...phones].reverse():phones;
-  visiblePhones=activeBrand==="All"?base:base.filter(p=>brandOf(p[0])===activeBrand);
-  pcount.textContent=activeBrand==="All"?`${phones.length} phones · 2016–2026`:`${visiblePhones.length} of ${phones.length} phones`;
-  psort.textContent=newestFirst?"Newest first":"Oldest first";
-  pbrand.innerHTML=brands.map(b=>`<button type="button" class="chip${b===activeBrand?" on":""}" data-b="${b}">${b}</button>`).join("");
-  const groups=[];
-  visiblePhones.forEach((p,i)=>{let g=groups.find(x=>x[0]===p[1]);if(!g)groups.push(g=[p[1],[]]);g[1].push([p,i])});
-  pl.innerHTML=groups.map(g=>
-    `<div class="yg rv${instant?" in":""}"><h4>${g[0]}</h4>${g[1].map(([p,i])=>`<div class="ph${p[2]?" cur":""}" role="button" tabindex="0" data-n="${p[0]}" data-i="${i}"><span class="th">${art(p[0])}</span><span>${p[2]?'<i class="dot"></i>':""}${p[0]}${p[2]?`<span class="note">${p[2]}</span>`:""}</span></div>`).join("")}</div>`
-  ).join("");
+const bColors={"OnePlus":"#eb0028","Xiaomi / Poco":"#ff6900","Samsung":"#2b5cff","Nothing / CMF":"#8a8a90","Other":"#22c55e"};
+const bCounts={};phones.forEach(p=>{const b=brandOf(p[0]);bCounts[b]=(bCounts[b]||0)+1});
+const bList=Object.entries(bCounts).sort((a,b)=>b[1]-a[1]);
+const shortN=n=>n.replace("Samsung Galaxy ","").replace("Redmi ","").replace("Nothing ","").replace("Lava ","");
+const xs=[76,198,320,442,564],ys=[64,182,300];
+const pts=phones.map((p,i)=>{const r=Math.floor(i/5),c=i%5,col=r%2===0?c:4-c;return [xs[col],ys[r],p]});
+const jPath=`M${xs[0]} ${ys[0]} H${xs[4]} C618 ${ys[0]},618 ${ys[1]},${xs[4]} ${ys[1]} H${xs[0]} C22 ${ys[1]},22 ${ys[2]},${xs[0]} ${ys[2]} H${xs[4]}`;
+const jSvg=`<div class="jwrap"><div class="jhead"><span>Journey Map · Level 1 (2016) &rarr; Level ${phones.length} (2026)</span><span>Tap any level</span></div>`+
+  `<svg class="jmap" viewBox="0 0 640 360" role="img" aria-label="Phone upgrade journey map from 2016 to 2026">`+
+  `<defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22c55e"/><stop offset="50%" stop-color="#2b5cff"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>`+
+  `<path d="${jPath}" fill="none" stroke="var(--line)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`+
+  `<path class="jflow" d="${jPath}" fill="none" stroke="url(#jg)" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>`+
+  `<path d="M598 118l4 9 5-8M36 236l-4 9-5-8" fill="none" stroke="var(--dim)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>`+
+  pts.map(([x,y,p],i)=>{
+    const col=bColors[brandOf(p[0])],cur=!!p[2],r=cur?25:22,pw=cur?19:17,ph=cur?38:34;
+    const mini=art(p[0]).replace("<svg ",`<svg x="${x-pw/2}" y="${y-ph/2}" width="${pw}" height="${ph}" `);
+    return `<g class="jnode" data-pi="${i}" tabindex="0" role="button" aria-label="Level ${i+1}: ${p[0]} (${p[1]})">`+
+      (cur?`<circle class="jpulse" cx="${x}" cy="${y}" r="28" fill="none" stroke="#22c55e" stroke-width="2.5"/><path d="M${x-7} ${y-30}l3-7 4 4 4-4 3 7z" fill="#f59e0b"/>`:"")+
+      `<circle class="bub" cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="${col}" stroke-width="3"/>`+
+      mini+
+      `<circle cx="${x+r*.68}" cy="${y+r*.68}" r="7.5" fill="${col}" stroke="var(--bg)" stroke-width="1.5"/>`+
+      `<text x="${x+r*.68}" y="${y+r*.68+3}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${i+1}</text>`+
+      `<text x="${x}" y="${cur?y-40:y-29}" text-anchor="middle" font-size="10" font-weight="${cur?700:500}" fill="${cur?"#22c55e":"var(--dim)"}">${cur?"NOW · 2026":i===0?"START · 2016":p[1]}</text>`+
+      `<text x="${x}" y="${y+r+15}" text-anchor="middle" font-size="11" font-weight="${cur?700:500}" fill="var(--fg)">${shortN(p[0])}</text>`+
+    `</g>`;
+  }).join("")+`</svg><div class="jprev" id="jprev"><span></span><span></span></div></div>`;
+const evoEl=document.getElementById("evo"),pcount=document.getElementById("pcount");
+pcount.textContent=`${phones.length} phones · 2016–2026`;
+evoEl.innerHTML=
+  jSvg+
+  `<div class="evo-bar">${bList.map(([b,c])=>`<div class="evo-seg" style="width:${(c/phones.length*100).toFixed(1)}%;background:${bColors[b]}" title="${b}: ${c}" data-b="${b}"></div>`).join("")}</div>`+
+  `<div class="evo-leg">${bList.map(([b,c])=>`<button type="button" data-b="${b}"><i class="evo-dot" style="background:${bColors[b]}"></i>${b} (${c})</button>`).join("")}</div>`;
+let activeBrand="All";
+const visiblePhones=phones;
+function filterMap(){
+  evoEl.querySelectorAll(".jnode").forEach(n=>{
+    const b=brandOf(phones[+n.dataset.pi][0]);
+    n.style.opacity=activeBrand==="All"||b===activeBrand?"1":"0.22";
+  });
+  pcount.textContent=activeBrand==="All"?`${phones.length} phones · 2016–2026`:`${bCounts[activeBrand]} ${activeBrand} phones`;
 }
-renderPhones(false);
-pbrand.addEventListener("click",e=>{const btn=e.target.closest("button[data-b]");if(!btn)return;activeBrand=btn.dataset.b;renderPhones(true)});
-psort.addEventListener("click",()=>{newestFirst=!newestFirst;renderPhones(true)});
+evoEl.addEventListener("click",e=>{
+  const j=e.target.closest(".jnode");
+  if(j){openSheet(+j.dataset.pi,j);return}
+  const t=e.target.closest("[data-b]");if(!t)return;
+  activeBrand=activeBrand===t.dataset.b?"All":t.dataset.b;
+  filterMap();
+});
+evoEl.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("jnode")){e.preventDefault();openSheet(+e.target.dataset.pi,e.target)}
+});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 const r=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)"),tc=document.getElementById("tc");
@@ -345,6 +488,14 @@ const S={
 "Samsung Galaxy S25 Ultra":{t:"Samsung Galaxy S25 Ultra",s:"Titanium Gray",r:[["Launched","22 Jan 2025"],["Launch price","₹1,29,999 (12/256 GB)"],["Chipset","Snapdragon 8 Elite for Galaxy, 3 nm"],["Display",'6.9" Dynamic AMOLED 2X, 120Hz, 1440×3120'],["RAM / Storage","12 GB / 256 GB–1 TB"],["Camera","200 MP + 50 MP + 50 MP (5x tele) + 10 MP (3x tele) rear, 12 MP front"],["Battery","5000 mAh, 45W"]]},
 "OnePlus 15R":{t:"OnePlus 15R",s:"",r:[["Launched","17 Dec 2025"],["Launch price","₹47,999 (12/256 GB)"],["Chipset","Snapdragon 8 Gen 5, 3 nm"],["Display",'6.83" AMOLED, up to 165Hz, 1272×2800'],["RAM / Storage","12 GB / 256–512 GB"],["Camera","50 MP + 8 MP rear, 32 MP front"],["Battery","7400 mAh, 80W"]]}
 };
+const jprev=document.getElementById("jprev");
+const setPrev=i=>{
+  const p=phones[i],d=S[p[0]],chip=d?.r.find(x=>x[0]==="Chipset")?.[1]||"",price=d?.r.find(x=>x[0]==="Launch price")?.[1]||"";
+  jprev.innerHTML=`<span><strong>Level ${i+1}:</strong> ${p[0]} (${p[1]})${chip?` · ${chip.split(",")[0]}`:""}</span><span>${price}</span>`;
+};
+setPrev(phones.length-1);
+document.getElementById("evo").addEventListener("pointerover",e=>{const j=e.target.closest(".jnode");if(j)setPrev(+j.dataset.pi)});
+document.getElementById("evo").addEventListener("focusin",e=>{const j=e.target.closest(".jnode");if(j)setPrev(+j.dataset.pi)});
 const ov=document.getElementById("ov"),stg=document.getElementById("stg"),sprev=document.getElementById("sprev"),snext=document.getElementById("snext"),spos=document.getElementById("spos"),sx=document.getElementById("sx"),scopy=document.getElementById("scopy");
 const rm=matchMedia("(prefers-reduced-motion: reduce)");
 let last=null,hot=null,curIdx=-1;
@@ -381,7 +532,7 @@ function closeSheet(){
 function openFromHash(){
   const h=location.hash.slice(1);if(!h)return;
   const idx=visiblePhones.findIndex(p=>slug(p[0])===h);
-  if(idx!==-1)openSheet(idx,pl.querySelector(`.ph[data-i="${idx}"]`));
+  if(idx!==-1)openSheet(idx,evoEl.querySelector(`.jnode[data-pi="${idx}"]`));
 }
 openFromHash();
 window.addEventListener("hashchange",openFromHash);
@@ -393,8 +544,6 @@ scopy.addEventListener("click",()=>{
     }).catch(()=>{});
   }
 });
-pl.addEventListener("click",e=>{const row=e.target.closest(".ph");if(row)openSheet(+row.dataset.i,row)});
-pl.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("ph")){e.preventDefault();openSheet(+e.target.dataset.i,e.target)}});
 ov.addEventListener("click",e=>{if(e.target===ov)closeSheet()});
 sx.addEventListener("click",closeSheet);
 sprev.addEventListener("click",()=>showPhone(curIdx-1));
@@ -411,18 +560,7 @@ document.addEventListener("keydown",e=>{
     else if(!e.shiftKey&&(i===-1||i>=fcs.length-1)){e.preventDefault();fcs[0].focus()}
   }
 });
-// soft tilt: list thumbnails follow the mouse, the big phone follows mouse or finger
-const reset=row=>{const v=row.querySelector(".th svg");if(v)v.style.transform=""};
-pl.addEventListener("pointermove",e=>{
-  if(e.pointerType!=="mouse"||rm.matches)return;
-  const row=e.target.closest(".ph");
-  if(hot&&hot!==row)reset(hot);
-  if(!row){hot=null;return}
-  hot=row;const v=row.querySelector(".th svg"),r=row.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  v.style.transform=`rotateX(${f(-y*16)}deg) rotateY(${f(x*30)}deg) scale(1.08)`;
-});
-pl.addEventListener("pointerleave",()=>{if(hot){reset(hot);hot=null}});
+// soft tilt: the big phone follows mouse or finger
 stg.addEventListener("pointermove",e=>{
   if(rm.matches)return;
   const v=stg.querySelector("svg");if(!v)return;
