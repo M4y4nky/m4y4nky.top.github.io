@@ -140,34 +140,10 @@ h2{font-size:15px;font-weight:500;color:var(--ac);margin:72px 0 8px}
 .copy-btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .evo{margin:14px 0 0}
 .pbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr);gap:14px}}
-@media(min-width:1000px){.pgrid{grid-template-columns:repeat(5,1fr);gap:14px}}
-.pcard{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--line);border-radius:14px;padding:12px 10px 14px;background:none;color:var(--fg);cursor:pointer;transition:border-color .2s,transform .2s,background .2s;-webkit-tap-highlight-color:transparent}
-.pcard:hover{border-color:var(--ac);transform:translateY(-2px)}
-.pcard:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.pcard.cur{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.05)}
-.pcard-top{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;margin-bottom:10px}
-.pcard-cur{color:#22c55e;font-weight:600;display:inline-flex;align-items:center;gap:5px}
-.pcard-cur i{width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block}
-.pcard-art{height:84px;display:grid;place-items:center;margin-bottom:10px}
-.pcard-art svg{height:84px;width:auto;display:block;transition:transform .25s ease-out}
-.pcard:hover .pcard-art svg{transform:scale(1.06)}
-.pcard-name{font-size:13.5px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.pcard-sub{font-size:11.5px;color:var(--dim);margin-top:3px;font-variant-numeric:tabular-nums}
-.vtabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
-.vtab{appearance:none;border:none;background:none;color:var(--dim);font:500 12px/1 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}
-.vtab:hover{color:var(--fg)}
-.vtab.on{background:var(--fg);color:var(--bg)}
-.pspot{display:flex;align-items:center;gap:18px;width:100%;text-align:left;border:1px solid rgba(34,197,94,.45);background:rgba(34,197,94,.05);border-radius:16px;padding:16px;margin-bottom:14px;color:var(--fg);cursor:pointer;transition:border-color .2s}
-.pspot:hover{border-color:#22c55e}
-.pspot-art svg{height:112px;width:auto;display:block}
-.pspot-info{min-width:0;flex:1}
-.pspot-info h3{font-size:18px;font-weight:600;margin:4px 0 6px}
-.pspot-specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ptline{position:relative;padding-left:22px;border-left:2px solid var(--line);margin-left:8px;display:flex;flex-direction:column;gap:12px}
 .ptrow{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:none;color:var(--fg);cursor:pointer;transition:border-color .2s}
 .ptrow:hover{border-color:var(--ac)}
+.ptrow:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .ptrow::before{content:"";position:absolute;left:-29px;top:50%;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--dim);transform:translateY(-50%)}
 .ptrow.cur{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.05)}
 .ptrow.cur::before{background:#22c55e;border-color:#22c55e}
@@ -176,10 +152,6 @@ h2{font-size:15px;font-weight:500;color:var(--ac);margin:72px 0 8px}
 .ptrow-yr{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .ptrow-nm{font-size:14.5px;font-weight:600}
 .ptrow-sp{font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pshelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
-.pshelf .pcard{flex:0 0 152px;scroll-snap-align:start}
-.pshelf .pcard-art{height:104px}
-.pshelf .pcard-art svg{height:104px}
 .only-desk{display:none!important}
 @media(min-width:640px){.only-mob{display:none!important}.only-desk{display:block!important}}
 @media(max-width:639px){main{padding:40px 16px 80px}.dev,.hl-flow{padding:13px}}
@@ -447,21 +419,10 @@ const homelab=[
 document.getElementById("hl").innerHTML=hlFlow+homelab.map(h=>`<div class="hl-card"><h4>${h[0]}</h4><p>${h[1]}</p></div>`).join("");
 const brandOf=n=>n.startsWith("Samsung")?"Samsung":n.startsWith("OnePlus")?"OnePlus":/^(Redmi|POCO|Poco)/.test(n)?"Xiaomi / Poco":/^(Nothing|CMF)/.test(n)?"Nothing / CMF":"Other";
 const brands=["All","Samsung","OnePlus","Xiaomi / Poco","Nothing / CMF","Other"];
-const views=[["grid","Grid"],["spot","Spotlight"],["time","Timeline"],["shelf","Shelf"]];
 const evoEl=document.getElementById("evo"),pcount=document.getElementById("pcount");
-let activeBrand="All",newestFirst=true,activeView="spot",visiblePhones=[];
-evoEl.innerHTML=`<div class="pbar"><div class="chips" id="pchips" role="group" aria-label="Filter by brand"></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><div class="vtabs" id="pview" role="group" aria-label="Layout view"></div><button class="chip" id="psort" type="button"></button></div></div><div id="pwrap"></div>`;
-const pchips=document.getElementById("pchips"),pview=document.getElementById("pview"),psort=document.getElementById("psort"),pwrap=document.getElementById("pwrap");
-const cardHtml=(p,num,idx)=>{
-  const cur=!!p[2],price=S[p[0]]?.r.find(x=>x[0]==="Launch price")?.[1]||"";
-  const shortPrice=price?price.split(" (")[0]:"";
-  return `<button type="button" class="pcard${cur?" cur":""}" data-pi="${idx}">`+
-    `<div class="pcard-top">${cur?`<span class="pcard-cur"><i></i>Current</span>`:`<span>#${String(num).padStart(2,"0")}</span>`}<span>${p[1]}</span></div>`+
-    `<div class="pcard-art">${art(p[0])}</div>`+
-    `<div class="pcard-name">${p[0]}</div>`+
-    `<div class="pcard-sub">${shortPrice}</div>`+
-  `</button>`;
-};
+let activeBrand="All",newestFirst=true,visiblePhones=[];
+evoEl.innerHTML=`<div class="pbar"><div class="chips" id="pchips" role="group" aria-label="Filter by brand"></div><button class="chip" id="psort" type="button"></button></div><div class="ptline" id="pwrap"></div>`;
+const pchips=document.getElementById("pchips"),psort=document.getElementById("psort"),pwrap=document.getElementById("pwrap");
 function renderGallery(){
   const indexed=phones.map((p,i)=>({p,num:i+1}));
   const ordered=newestFirst?[...indexed].reverse():indexed;
@@ -470,31 +431,12 @@ function renderGallery(){
   pcount.textContent=activeBrand==="All"?`${phones.length} phones · 2016–2026`:`${filtered.length} of ${phones.length} phones`;
   psort.textContent=newestFirst?"Newest first":"Oldest first";
   pchips.innerHTML=brands.map(b=>`<button type="button" class="chip${b===activeBrand?" on":""}" data-b="${b}">${b}</button>`).join("");
-  pview.innerHTML=views.map(([k,lbl])=>`<button type="button" class="vtab${k===activeView?" on":""}" data-v="${k}">${lbl}</button>`).join("");
-  if(activeView==="spot"){
-    const curIdxIn=filtered.findIndex(x=>x.p[2]);
-    let spotHtml="";
-    const rest=[];
-    filtered.forEach((item,idx)=>{
-      if(idx===curIdxIn){
-        const d=S[item.p[0]],chip=d?.r.find(x=>x[0]==="Chipset")?.[1]||"",disp=d?.r.find(x=>x[0]==="Display")?.[1]||"",price=d?.r.find(x=>x[0]==="Launch price")?.[1]||"";
-        spotHtml=`<button type="button" class="pspot" data-pi="${idx}"><div class="pspot-art">${art(item.p[0])}</div><div class="pspot-info"><span class="pcard-cur"><i></i>Current Daily Driver · ${item.p[1]}</span><h3>${item.p[0]}</h3><div class="pspot-specs"><span class="dev-pill">${chip.split(",")[0]}</span><span class="dev-pill">${disp.split(",")[0]}</span><span class="dev-pill">${price.split(" (")[0]}</span></div></div></button>`;
-      }else rest.push([item,idx]);
-    });
-    pwrap.innerHTML=spotHtml+`<div class="pgrid">${rest.map(([it,idx])=>cardHtml(it.p,it.num,idx)).join("")}</div>`;
-  }else if(activeView==="time"){
-    pwrap.innerHTML=`<div class="ptline">${filtered.map(({p,num},idx)=>{
-      const cur=!!p[2],d=S[p[0]],chip=d?.r.find(x=>x[0]==="Chipset")?.[1]||"",price=d?.r.find(x=>x[0]==="Launch price")?.[1]||"";
-      return `<button type="button" class="ptrow${cur?" cur":""}" data-pi="${idx}"><div class="ptrow-art">${art(p[0])}</div><div class="ptrow-txt"><div class="ptrow-yr">${cur?"Current · ":""}${p[1]} · #${String(num).padStart(2,"0")}</div><div class="ptrow-nm">${p[0]}</div><div class="ptrow-sp">${chip.split(",")[0]}${price?` · ${price.split(" (")[0]}`:""}</div></div></button>`;
-    }).join("")}</div>`;
-  }else if(activeView==="shelf"){
-    pwrap.innerHTML=`<div class="pshelf">${filtered.map(({p,num},idx)=>cardHtml(p,num,idx)).join("")}</div>`;
-  }else{
-    pwrap.innerHTML=`<div class="pgrid">${filtered.map(({p,num},idx)=>cardHtml(p,num,idx)).join("")}</div>`;
-  }
+  pwrap.innerHTML=filtered.map(({p,num},idx)=>{
+    const cur=!!p[2],d=S[p[0]],chip=d?.r.find(x=>x[0]==="Chipset")?.[1]||"",price=d?.r.find(x=>x[0]==="Launch price")?.[1]||"";
+    return `<button type="button" class="ptrow${cur?" cur":""}" data-pi="${idx}"><div class="ptrow-art">${art(p[0])}</div><div class="ptrow-txt"><div class="ptrow-yr">${cur?"Current · ":""}${p[1]} · #${String(num).padStart(2,"0")}</div><div class="ptrow-nm">${p[0]}</div><div class="ptrow-sp">${chip.split(",")[0]}${price?` · ${price.split(" (")[0]}`:""}</div></div></button>`;
+  }).join("");
 }
 pchips.addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;activeBrand=b.dataset.b;renderGallery()});
-pview.addEventListener("click",e=>{const v=e.target.closest("[data-v]");if(!v)return;activeView=v.dataset.v;renderGallery()});
 psort.addEventListener("click",()=>{newestFirst=!newestFirst;renderGallery()});
 pwrap.addEventListener("click",e=>{const c=e.target.closest("[data-pi]");if(c)openSheet(+c.dataset.pi,c)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
